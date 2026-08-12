@@ -158,9 +158,9 @@ alias fmt := _fmt
 
 # cli reports
 
-# Show basic reports in terminal. Can pass through one argument.
+# Show basic reports in terminal.
 [group('cli reports')]
-reports *args: (ytdrx args) (yrx args) (yal args)
+reports: ytdrx yrx yal
 
 # This year's revenue and expenses
 [group('cli reports')]
