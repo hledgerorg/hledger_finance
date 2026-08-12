@@ -25,9 +25,8 @@ To regenerate the reports:
   - Export taxes and payment processor fees as columns: on
   - Click Export CSV
   - Close the dialog
-- `just update`, check diffs
-- `just reports; just oc-budget`, check final balance agrees with OC Today's Balance
-- `just commit`
+- `just process`
+- `just reports oc-budget`, check final balance agrees with OC Today's Balance
 - `just push` (to <https://github.com/simonmichael/hledger_finance>)
 
 ## Reports
