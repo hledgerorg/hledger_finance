@@ -38,7 +38,12 @@ alias fmt := _fmt
 [group('maintenance')]
 @csv:
     $open 'https://opencollective.com/hledger/transactions?kind=ALL'
-    read -p 'After successful download, press enter: '
+    read -p 'After successful download, press enter to move the csv file: '
+    csvmv
+
+# Moved the downloaded csv here, if any.
+[group('maintenance')]
+@csvmv:
     if [[ -f $occsvsrc ]]; then mv $occsvsrc $csv; else echo "no new $occsvsrc found"; fi
 
 # Regenerate and check journals, update readme reports
@@ -55,6 +60,11 @@ alias fmt := _fmt
     -git commit -m "oc csv"   -- data/oc.csv
     -git commit -m "journals" -- *.journal
     -git commit -m "reports"  -- README.md
+
+# All of the above. except opening the csv page.
+[group('maintenance')]
+@process:
+    just csvmv update reports commit
 
 # Publish latest commits
 [group('maintenance')]
