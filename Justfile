@@ -113,7 +113,22 @@ alias fmt := _fmt
 
 # misc
 
-# Open the opencollective budget page
+# Report hours of review work per month.
+[group('misc')]
+@review-hours *ARGS:
+    hledger -f $TIMELOG bal hl.review -M --transpose {{ ARGS }}
+
+# Open the opencollective page, for invoicing.
+[group('misc')]
+@oc:
+    $open 'https://opencollective.com/hledger'
+
+# Open the opencollective expenses page, for approving.
+[group('misc')]
+@oc-expenses:
+    $open 'https://opencollective.com/hledger/expenses'
+
+# Open the opencollective page, budget section.
 [group('misc')]
 @oc-budget:
     $open 'https://opencollective.com/hledger#category-BUDGET'
@@ -156,81 +171,3 @@ alias fmt := _fmt
     read -p 'After successful download, press enter: '
     mv $downloads/liberapay-patrons-simonmichael-*.csv data
 
-# cli reports
-
-# Show basic reports in terminal.
-[group('cli reports')]
-reports: ytdrx yrx yal
-
-# This year's revenue and expenses
-[group('cli reports')]
-ytdrx *args:
-    @printf "\n## Revenues & Expenses This Year\n"
-    $hledgerc bal -b1/1 -M type:rx --invert -2 -MTAS --transpose {{ args }}
-    @printf "\n"
-
-# Yearly revenues & expenses
-[group('cli reports')]
-yrx *args:
-    @printf "\n## Revenues & Expenses by Year\n"
-    $hledgerc bal type:rx --invert -2 -YT --transpose {{ args }}
-    @printf "\n"
-
-# Yearly assets & liabilities
-[group('cli reports')]
-yal *args:
-    @printf "\n## Assets & Liabilities By Year\n"
-    $hledgerc bal type:al -2 -HYT --transpose {{ args }}
-    @printf "\n"
-
-# cli charts
-
-# Show basic charts in terminal. Can pass through one argument.
-[group('cli charts')]
-charts *args: (barcharts args) (linecharts args)
-
-# Show hledger-bar charts in terminal
-[group('cli charts')]
-barcharts *args: (b-rx args) (b-al args)
-
-# Yearly net income bar chart
-[group('cli charts')]
-b-rx *args:
-    @printf '\n## Net Income by Year\n```\n'
-    $hledgerc bar -v 150 -Y type:rx --invert {{ args }}
-    @printf '```\n'
-
-# Yearly net assets bar chart
-[group('cli charts')]
-b-al *args:
-    @printf '\n## Net Assets by Year\n```\n'
-    $hledgerc bar -v 150 -Y type:al -H {{ args }}
-    @printf '```\n'
-
-# Show hledger-plot charts in terminal
-[group('cli charts')]
-linecharts *args: (l-a args) (l-r args) (l-x args)
-
-# Assets line chart
-[group('cli charts')]
-l-a *args:
-    @printf '\n## Assets Over Time\n```\n'
-    $hledgerc plot -- bal --depth=1 ^assets   --historical  --terminal --rcParams '{"figure.figsize":[8,3]}' --no-today -q --title "hledger assets" {{ args }} \
-    | sed 's/⠀/ /g'  # partial workaround for https://github.com/gooofy/drawilleplot/issues/4
-    @printf '```\n'
-
-# Revenues line chart
-[group('cli charts')]
-l-r *args:
-    @printf '\n## Revenues Over Time\n```\n'
-    $hledgerc plot -- bal --depth=1 ^revenues --monthly --invert  --terminal --rcParams '{"figure.figsize":[8,3]}' --drawstyle 'steps-mid' --no-today -q --title "hledger monthly revenues" {{ args }} \
-    | sed 's/⠀/ /g'
-    @printf '```\n'
-
-# Expenses line chart
-[group('cli charts')]
-l-x *args:
-    @printf '\n## Expenses Over Time\n```\n'
-    $hledgerc plot -- bal --depth=1 ^expenses --monthly --terminal --rcParams '{"figure.figsize":[8,3]}' --drawstyle 'steps-mid' --no-today -q --title "hledger monthly expenses" {{ args }} \
-    | sed 's/⠀/ /g'
-    @printf '```\n'
