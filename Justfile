@@ -99,7 +99,7 @@ alias fmt := _fmt
     hledger ytdrx -Ohtml >>.README.md
     hledger yrx -Ohtml >>.README.md
     hledger yal -Ohtml >>.README.md
-    $sed -z 's/<link[^>]+>(<link[^>]+>)?<style>[^>]+>/\n\n/g' <.README.md >README.md  # XXX remove HTML reports' CSS
+    $sed -z 's/(<link[^>]+>)*<style>[^>]+>(<link[^>]+>)*/\n\n/g' <.README.md >README.md  # XXX remove HTML reports' CSS (handling hledger version variations)
     rm -f .README.md
 
 # Preview the rendered readme
@@ -123,6 +123,11 @@ alias fmt := _fmt
 [group('misc')]
 @oc-expenses:
     $open 'https://opencollective.com/hledger/expenses'
+
+# Show reports
+[group('misc')]
+@reports:
+    hledger reports
 
 # Open the opencollective page, budget section.
 [group('misc')]
