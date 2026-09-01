@@ -10988,3 +10988,86 @@
     assets:opencollective:hledger                 -0.50 USD = 5702.84 USD
     expenses:fees:Open Source Collective           0.50 USD
 
+2026-08-20 Expense from Simon Michael - 2026-07 pr review work, 4.5h @ $50/hr
+    ; id:62c93f12, group:6718a8f4, dc:DEBIT, payment-service:PAYPAL, payment-type:PAYOUT
+    assets:opencollective:hledger               -225.25 USD
+    expenses:fees:PAYPAL                           0.25 USD
+    expenses:bounties:Simon Michael              225.00 USD
+
+2026-08-23 Monthly contribution from Guest (Bronze)
+    ; id:6fc5490b, group:f56fbfc3, dc:CREDIT, payment-service:PAYPAL, payment-type:SUBSCRIPTION
+    revenues:sponsors:Guest                       -2.00 USD
+    expenses:fees:PAYPAL                           0.59 USD
+    assets:opencollective:hledger                  1.41 USD
+
+2026-08-23 Host Fee to Open Source Collective
+    ; id:90dafe3f, group:f56fbfc3, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -0.20 USD = 5478.80 USD
+    expenses:fees:Open Source Collective           0.20 USD
+
+2026-08-31 Monthly contribution from Richard Kelly (Bronze)
+    ; id:65fdf8ec, group:368095bc, dc:CREDIT, payment-service:PAYPAL, payment-type:SUBSCRIPTION
+    revenues:sponsors:Richard Kelly               -2.00 USD
+    expenses:fees:PAYPAL                           0.56 USD
+    assets:opencollective:hledger                  1.44 USD
+
+2026-08-31 Host Fee to Open Source Collective
+    ; id:2c799873, group:368095bc, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -0.20 USD = 5480.04 USD
+    expenses:fees:Open Source Collective           0.20 USD
+
+2026-09-01 Monthly contribution from Brandon Barker (Bronze)
+    ; id:37a85eca, group:7a04f29d, dc:CREDIT, payment-service:STRIPE, payment-type:CREDITCARD
+    revenues:sponsors:Brandon Barker              -2.00 USD
+    expenses:fees:STRIPE                           0.36 USD
+    assets:opencollective:hledger                  1.64 USD
+
+2026-09-01 Host Fee to Open Source Collective
+    ; id:da2b2fcd, group:7a04f29d, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -0.20 USD = 5481.48 USD
+    expenses:fees:Open Source Collective           0.20 USD
+
+2026-09-01 Monthly contribution from October Swimmer (Bronze)
+    ; id:9f3a4aea, group:7ccbbf5e, dc:CREDIT, payment-service:STRIPE, payment-type:CREDITCARD
+    revenues:sponsors:October Swimmer            -10.00 USD
+    expenses:fees:STRIPE                           0.59 USD
+    assets:opencollective:hledger                  9.41 USD
+
+2026-09-01 Host Fee to Open Source Collective
+    ; id:3a622c89, group:7ccbbf5e, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -1.00 USD = 5489.89 USD
+    expenses:fees:Open Source Collective           1.00 USD
+
+2026-09-01 Monthly contribution from James Blachly (Bronze)
+    ; id:36109bbb, group:b7c89b63, dc:CREDIT, payment-service:STRIPE, payment-type:CREDITCARD
+    revenues:sponsors:James Blachly               -2.00 USD
+    expenses:fees:STRIPE                           0.36 USD
+    assets:opencollective:hledger                  1.64 USD
+
+2026-09-01 Host Fee to Open Source Collective
+    ; id:a35cd39a, group:b7c89b63, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -0.20 USD = 5491.33 USD
+    expenses:fees:Open Source Collective           0.20 USD
+
+2026-09-01 Monthly contribution from Ken Ewing (Bronze)
+    ; id:c911db40, group:4334d7a2, dc:CREDIT, payment-service:STRIPE, payment-type:CREDITCARD
+    revenues:sponsors:Ken Ewing                   -2.00 USD
+    expenses:fees:STRIPE                           0.36 USD
+    assets:opencollective:hledger                  1.64 USD
+
+2026-09-01 Host Fee to Open Source Collective
+    ; id:3b3c3383, group:4334d7a2, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -0.20 USD = 5492.77 USD
+    expenses:fees:Open Source Collective           0.20 USD
+
+2026-09-01 Monthly contribution from Frank (Bronze)
+    ; id:7cbf51ab, group:07355aba, dc:CREDIT, payment-service:STRIPE, payment-type:CREDITCARD
+    revenues:sponsors:Frank                       -2.00 USD
+    expenses:fees:STRIPE                           0.36 USD
+    assets:opencollective:hledger                  1.64 USD
+
+2026-09-01 Host Fee to Open Source Collective
+    ; id:d4386c22, group:07355aba, dc:DEBIT, payment-service:, payment-type:
+    assets:opencollective:hledger                 -0.20 USD = 5494.21 USD
+    expenses:fees:Open Source Collective           0.20 USD
+
