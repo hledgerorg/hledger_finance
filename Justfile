@@ -39,7 +39,7 @@ alias fmt := _fmt
 @csv:
     $open 'https://opencollective.com/hledger/transactions?kind=ALL'
     read -p 'After successful download, press enter to move the csv file: '
-    csvmv
+    just csvmv
 
 # Moved the downloaded csv here, if any.
 [group('maintenance')]
@@ -52,7 +52,8 @@ alias fmt := _fmt
 
 # Review the cli reports and opencollective budget page
 [group('maintenance')]
-@review: oc-budget reports
+@review: oc-budget
+    hledger reports
 
 # Commit all that's committable
 [group('maintenance')]
@@ -64,7 +65,7 @@ alias fmt := _fmt
 # All of the above. except opening the csv page.
 [group('maintenance')]
 @process:
-    just csvmv update reports commit
+    just csvmv update commit
 
 # Publish latest commits
 [group('maintenance')]
@@ -95,14 +96,9 @@ alias fmt := _fmt
 [group('steps')]
 @_readme:
     $sed '/<!-- REPORTS:/q' README.md >.README.md
-    just ytdrx -Ohtml >>.README.md
-    just yrx -Ohtml >>.README.md
-    just yal -Ohtml >>.README.md
-    #just b-rx >>.README.md
-    #just b-al >>.README.md
-    #just l-a >>.README.md
-    #just l-r >>.README.md
-    #just l-x >>.README.md
+    hledger ytdrx -Ohtml >>.README.md
+    hledger yrx -Ohtml >>.README.md
+    hledger yal -Ohtml >>.README.md
     $sed -z 's/<link[^>]+>(<link[^>]+>)?<style>[^>]+>/\n\n/g' <.README.md >README.md  # XXX remove HTML reports' CSS
     rm -f .README.md
 
