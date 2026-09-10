@@ -2,7 +2,7 @@
 
 In this repo we keep a ledger and reports of the hledger project's finances, for clarity and dogfooding.\
 See also the hledger.org [Finance](https://hledger.org/FINANCE.html) page.
-(If you're looking for the main hledger code repo, see <https://github.com/plaintextaccounting/hledger>.)
+(If you're looking for the main hledger code repo, see <https://github.com/hledgerorg/hledger>.)
 
 In this directory:
 
@@ -27,7 +27,7 @@ To regenerate the reports:
   - Close the dialog
 - `just process`
 - `just reports oc-budget`, check final balance agrees with OC Today's Balance
-- `just push` (to <https://github.com/simonmichael/hledger_finance>)
+- `just push` (to <https://github.com/hledgerorg/hledger_finance>)
 
 ## Reports
 
