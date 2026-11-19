@@ -4,7 +4,7 @@ sed := 'gsed -E'
 hledger := 'hledger -n'
 hledgerc := 'hledger -f main.journal'
 downloads := '/Users/simon/Downloads'
-occsvsrc := downloads / 'hledger-transactions.csv'
+occsvsrc := downloads / 'hledgers-transactions*.csv'
 csv := 'data/oc.csv'
 checks := 'accounts commodities balanced ordereddates'
 open := 'open'
@@ -44,7 +44,7 @@ alias fmt := _fmt
 # Moved the downloaded csv here, if any.
 [group('maintenance')]
 @csvmv:
-    if [[ -f $occsvsrc ]]; then mv $occsvsrc $csv; else echo "no new $occsvsrc found"; fi
+    f=$(ls -t $occsvsrc 2>/dev/null | head -1); if [ -n "$f" ]; then mv "$f" "$csv"; else echo "no new $occsvsrc found"; fi
 
 # Regenerate and check journals, update readme reports
 [group('maintenance')]
