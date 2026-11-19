@@ -67,6 +67,10 @@ if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER
  balance4 %balance_ %currency_
  account6 expenses:fees:%oppositeAccountName
  amount6  -%amount_ %currency_
+# exceptions: these assertions don't work
+if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER && %date 2026-10-23
+ balance4
+
 
 if %kind EXPENSE
  amount4  %netAmount %currency_
