@@ -32,68 +32,78 @@ alias chk := _chk
 
 alias fmt := _fmt
 
+################################################################################
 # maintenance
 
-# Open the opencollective transactions page for downloading csv
-[group('maintenance')]
-@csv:
-    $open 'https://opencollective.com/hledger/transactions?kind=ALL'
-    read -p 'After successful download, press enter to move the csv file: '
-    just csvmv
+# Report monthly hours and billable amounts for review work.
+@review: _review-hours _review-amts
 
-# Moved the downloaded csv here, if any.
-[group('maintenance')]
-@csvmv:
-    f=$(ls -t $occsvsrc 2>/dev/null | head -1); if [ -n "$f" ]; then mv "$f" "$csv"; else echo "no new $occsvsrc found"; fi
+# Report monthly hours of review work.
+@_review-hours *ARGS:
+    hledger --conf hledger.conf review-hours {{ ARGS }}
 
-# Regenerate and check journals, update readme reports
-[group('maintenance')]
-@update: _journal _accounts _check _readme
+# Report billable amounts for review work.
+_review-amts *ARGS:
+    hledger --conf hledger.conf review-billable {{ ARGS }}
 
-# Review the cli reports and opencollective budget page
-[group('maintenance')]
-@review: oc-budget
+# Open the opencollective page, for invoicing.
+@oc:
+    $open 'https://opencollective.com/hledger'
+
+# Open the opencollective expenses page, for approving.
+@oc-expenses:
+    $open 'https://opencollective.com/hledger/expenses'
+
+# Open the opencollective page, budget section.
+@oc-budget:
+    $open 'https://opencollective.com/hledger#category-BUDGET'
+
+# Show hledger finance reports
+@reports:
     hledger reports
 
+# Open the opencollective transactions page for downloading csv
+@csv:
+    $open 'https://opencollective.com/hledger/transactions?kind=ALL'
+    echo "Export CSV, Legacy format, find at https://opencollective.com/dashboard/hledger/exports, save as $PWD/$csv"
+
+# # Moved the downloaded csv here, if any.
+# All of the above. except opening the csv page.
+@process:
+    just update commit reports oc-budget
+
+# Regenerate and check journals, update readme reports
+@update: _journal _accounts _check _readme
+
 # Commit all that's committable
-[group('maintenance')]
 @commit:
     -git commit -m "oc csv"   -- data/oc.csv
     -git commit -m "journals" -- *.journal
     -git commit -m "reports"  -- README.md
 
-# All of the above. except opening the csv page.
-[group('maintenance')]
-@process:
-    just csvmv update commit
-
 # Publish latest commits
-[group('maintenance')]
 @push:
     git push
 
+################################################################################
 # steps
 
 # Regenerate OC journal from OC csv
-[group('steps')]
 @_journal:
     ($hledger -f $csv --rules oc.csv.rules print -x --round=soft >.oc.journal && mv .oc.journal oc.journal) \
     || (rm -f .oc.journal; false)
 
 # Declare any new accounts found, preserving existing declaration order
-[group('steps')]
 @_accounts:
     ((cat accounts.journal; $hledgerc accounts --undeclared --directives) >.accounts.journal && mv .accounts.journal accounts.journal) \
     || (rm -f .accounts.journal; false)
 
 # Check the journal for problems
-[group('steps')]
 @_check:
     printf "checking journal.. "
     $hledgerc check $checks && echo "all ok ✅"
 
 # Update reports in README.md
-[group('steps')]
 @_readme:
     $sed '/<!-- REPORTS:/q' README.md >.README.md
     hledger ytdrx -Ohtml >>.README.md
@@ -103,70 +113,38 @@ alias fmt := _fmt
     rm -f .README.md
 
 # Preview the rendered readme
-[group('steps')]
 @_readme-preview:
     pandoc README.md -o .README.html && $open .README.html
 
-# misc
-
-# Report hours of review work per month.
-[group('misc')]
-@review-hours *ARGS:
-    hledger -f $TIMELOG bal hl.review -M --transpose {{ ARGS }}
-
-# Open the opencollective page, for invoicing.
-[group('misc')]
-@oc:
-    $open 'https://opencollective.com/hledger'
-
-# Open the opencollective expenses page, for approving.
-[group('misc')]
-@oc-expenses:
-    $open 'https://opencollective.com/hledger/expenses'
-
-# Show reports
-[group('misc')]
-@reports:
-    hledger reports
-
-# Open the opencollective page, budget section.
-[group('misc')]
-@oc-budget:
-    $open 'https://opencollective.com/hledger#category-BUDGET'
+################################################################################
+# liberapay
 
 # Open sm's liberapay ledger
-[group('misc')]
 @li-ledger:
     $open https://liberapay.com/simonmichael/ledger
 
 # Open liberapay receiving page for sm
-[group('misc')]
 @li-rx-sm:
     $open https://liberapay.com/simonmichael/receiving
 
 # Open liberapay receiving page for hledger
-[group('misc')]
 @li-rx-hledger:
     $open https://liberapay.com/hledger/receiving
 
 # Download liberapay patrons as csv
-[group('misc')]
 @li-csv: _li-pub _li-active _li-all
 
 # Download liberapay public active patrons
-[group('misc')]
 @_li-pub:
     wget -O data/liberapay-public-active-patrons-simonmichael-`date -I`.csv https://liberapay.com/simonmichael/patrons/public.csv
 
 # Download liberapay active patrons
-[group('misc')]
 @_li-active:
     $open 'https://liberapay.com/simonmichael/patrons/export.csv?scope=active'
     read -p 'After successful download, press enter: '
     mv $downloads/liberapay-active-patrons-simonmichael-*.csv data
 
 # Download liberapay patrons from last 10 years
-[group('misc')]
 @_li-all:
     $open 'https://liberapay.com/simonmichael/patrons/export.csv?scope=all'
     read -p 'After successful download, press enter: '
