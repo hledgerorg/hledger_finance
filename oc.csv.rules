@@ -1,15 +1,5 @@
 # hledger 1.51 conversion rules for Open Collective's "Legacy Platform Default (Pre-2024)" CSV format.
 # See README.md for more details.
-#
-# Examples:
-#
-# A contribution transaction before 2021-06: (host fee is missing but can be inferred)
-# "datetime","shortId","shortGroup","description","type","kind","isRefund","isRefunded","shortRefundId","displayAmount","amount","paymentProcessorFee","netAmount","balance","currency","accountSlug","accountName","oppositeAccountSlug","oppositeAccountName","paymentMethodService","paymentMethodType","expenseType","expenseTags","payoutMethodType","merchantId","orderMemo","taxAmount"
-# "2017-01-20T19:21:45","f50dc2b7","8b272eb0","Monthly contribution from Simon Michael (Bronze)","CREDIT","CONTRIBUTION","","","","$10.00 USD",10,-0.59,8.41,8.41,"USD","hledger","hledger","simon","Simon Michael","STRIPE","CREDITCARD",,"",,,,0
-#
-# A contribution transaction after 2021-06:
-# "2025-12-23T10:59:20","e34843a9","d40ea8c3","Monthly contribution from Guest (Bronze)","CREDIT","CONTRIBUTION","","","","$2.00 USD",2,-0.59,1.41,7128.76,"USD","hledger","hledger","guest-d120c27f","Guest","PAYPAL","SUBSCRIPTION",,"",,,,0
-# "2025-12-23T10:59:20","94960bd6","d40ea8c3","Host Fee to Open Source Collective","DEBIT","HOST_FEE","","","","-$0.20 USD",-0.2,0,-0.2,7127.97,"USD","hledger","hledger","opensource","Open Source Collective",,,,"",,,,0
 
 #source hledger-transactions.csv
 #archive
@@ -34,8 +24,17 @@ if %isRefund .
 account4 assets:opencollective:%accountName
 amount4  %amount_ %currency_
 
-# if %date < 2021-06
-if %date ^(20[01]|2020|2021-0[1-5]) && %kind CONTRIBUTION
+# Contributions.
+# These changed in 2021-06:
+#  A contribution transaction before 2021-06: (host fee is missing but can be inferred)
+#   "datetime","shortId","shortGroup","description","type","kind","isRefund","isRefunded","shortRefundId","displayAmount","amount","paymentProcessorFee","netAmount","balance","currency","accountSlug","accountName","oppositeAccountSlug","oppositeAccountName","paymentMethodService","paymentMethodType","expenseType","expenseTags","payoutMethodType","merchantId","orderMemo","taxAmount"
+#   "2017-01-20T19:21:45","f50dc2b7","8b272eb0","Monthly contribution from Simon Michael (Bronze)","CREDIT","CONTRIBUTION","","","","$10.00 USD",10,-0.59,8.41,8.41,"USD","hledger","hledger","simon","Simon Michael","STRIPE","CREDITCARD",,"",,,,0
+#  A contribution transaction after 2021-06:
+#   "datetime","shortId","shortGroup","description","type","kind","isRefund","isRefunded","shortRefundId","displayAmount","amount","paymentProcessorFee","netAmount","balance","currency","accountSlug","accountName","oppositeAccountSlug","oppositeAccountName","paymentMethodService","paymentMethodType","expenseType","expenseTags","payoutMethodType","merchantId","orderMemo","taxAmount"
+#   "2025-12-23T10:59:20","e34843a9","d40ea8c3","Monthly contribution from Guest (Bronze)","CREDIT","CONTRIBUTION","","","","$2.00 USD",2,-0.59,1.41,7128.76,"USD","hledger","hledger","guest-d120c27f","Guest","PAYPAL","SUBSCRIPTION",,"",,,,0
+#   "2025-12-23T10:59:20","94960bd6","d40ea8c3","Host Fee to Open Source Collective","DEBIT","HOST_FEE","","","","-$0.20 USD",-0.2,0,-0.2,7127.97,"USD","hledger","hledger","opensource","Open Source Collective",,,,"",,,,0
+
+if %date < 2021-06-01 && %kind CONTRIBUTION
  account1 revenues:sponsors:%oppositeAccountName
  amount1  -%amount_ %currency_
  account2 expenses:fees:%paymentMethodService
@@ -46,8 +45,7 @@ if %date ^(20[01]|2020|2021-0[1-5]) && %kind CONTRIBUTION
  balance4 %balance_ %currency_
 # the fiscal host name is hard-coded here
 
-# if %date >= 2021-06
-if %date ^(2021-(0[6-9]|1)|202[2-9]|20[3-9]|2[1-9]|[3-9]) && %kind CONTRIBUTION
+if %date >= 2021-06-01 && %kind CONTRIBUTION
  account1 revenues:sponsors:%oppositeAccountName
  amount1  -%amount_ %currency_
  account2 expenses:fees:%paymentMethodService
@@ -57,20 +55,7 @@ if %date ^(2021-(0[6-9]|1)|202[2-9]|20[3-9]|2[1-9]|[3-9]) && %kind CONTRIBUTION
 # some records have wrong balance values which can't be used
 # balance4 %balance_ %currency_  # wrong
 
-if %date ^(2021-(0[6-9]|1)|202[2-9]|20[3-9]|2[1-9]|[3-9]) && %kind CONTRIBUTION && %type DEBIT
- account1 expenses:bounties:%oppositeAccountName
-
-if %date ^(2021-(0[6-9]|1)|202[2-9]|20[3-9]|2[1-9]|[3-9]) && %kind CONTRIBUTION && %isRefund REFUND
- account1 revenues:sponsors:%oppositeAccountName
-
-if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER
- balance4 %balance_ %currency_
- account6 expenses:fees:%oppositeAccountName
- amount6  -%amount_ %currency_
-# exceptions: these assertions don't work
-if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER && %date 2026-10-23
- balance4
-
+# Expenses and contra-contributions. Before 2026-07 these were mostly bounties.
 
 if %kind EXPENSE
  amount4  %netAmount %currency_
@@ -80,17 +65,32 @@ if %kind EXPENSE
  amount7  -%amount_ %currency_
 # balance4 %balance_ %currency_  # wrong
 
-# fixups
+if %date >= 2021-06-01 && %date < 2026-07-01 && %kind CONTRIBUTION && %type DEBIT
+ account1 expenses:bounties:%oppositeAccountName
 
-if
-Contribution to Support Ukraine
+# some exceptions
+
+if Contribution to Support Ukraine
  account1 expenses:misc:contributions
 
-if
-Contribution to Sandstorm
+if Contribution to Sandstorm
  account7 expenses:misc:contributions
 
-if
-Expense from Simon Michael - Financial Accounting textbook
+if Expense from Simon Michael - Financial Accounting textbook
  account7 expenses:misc
 
+# contra-revenues
+
+if %date >= 2021-06-01 && %kind CONTRIBUTION && %isRefund REFUND
+ account1 revenues:sponsors:%oppositeAccountName
+
+# fees and assertions
+
+if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER
+ balance4 %balance_ %currency_
+ account6 expenses:fees:%oppositeAccountName
+ amount6  -%amount_ %currency_
+
+# these assertions don't work
+if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER && %date 2026-10-23
+ balance4
