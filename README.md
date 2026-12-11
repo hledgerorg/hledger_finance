@@ -14,17 +14,20 @@ In this directory:
 - `oc.csv.rules`      - rules for converting the above (copy of examples/csv/other/opencollective/opencollective-legacy.rules, keep synced)
 - `oc.journal`        - journal file generated from oc.csv
 - `other.journal`     - other transactions, manually recorded
+- `rates.journal`     - rates for billable work
 - `README.md`         - this readme. Hand-maintained content plus hledger-generated reports.
 
 To regenerate the reports:
 
 - `just csv` (View Open Collective transactions with no filters, <https://opencollective.com/hledger/transactions?kind=ALL>)
-  - Click Export CSV
+  - click Export CSV
   - Selected export set: Legacy Platform Default (Pre-2024)
   - Use field IDs as column headers instead of field names: on
   - Export taxes and payment processor fees as columns: on
-  - Click Export CSV
-  - Close the dialog
+  - click Export CSV
+  - wait for it to complete / close the dialog / find <https://opencollective.com/dashboard/hledger/exports>
+  - click download on latest (opens in browser)
+  - save as data/oc.csv
 - `just process`
 - `just reports oc-budget`, check final balance agrees with OC Today's Balance
 - `just push` (to <https://github.com/hledgerorg/hledger_finance>)
@@ -50,9 +53,10 @@ To regenerate the reports:
 <tr><th class="amount border-right-double">2026-08</th><td align="right" class="amount"><span class="amount">27.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-6.58 USD</span></td><td align="right" class="amount negative"><span class="amount">-225.00 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-204.58 USD</span></b></td></tr>
 <tr><th class="amount border-right-double">2026-09</th><td align="right" class="amount"><span class="amount">27.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-7.46 USD</span></td><td align="right" class="amount negative"><span class="amount">-662.50 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-642.96 USD</span></b></td></tr>
 <tr><th class="amount border-right-double">2026-10</th><td align="right" class="amount"><span class="amount">27.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-6.33 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">20.67 USD</span></b></td></tr>
-<tr><th class="amount border-right-double">2026-11</th><td align="right" class="amount"><span class="amount">18.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-3.83 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">14.17 USD</span></b></td></tr>
-<tr><th class="amount rowtotal border-right-double">total</th><td align="right" class="amount rowtotal"><span class="amount">472.00 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-104.47 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-2667.32 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-2299.79 USD</span></b></td></tr>
-<tr><th class="amount rowaverage border-right-double">average</th><td align="right" class="amount rowaverage"><span class="amount">42.91 USD</span></td><td align="right" class="amount rowaverage negative"><span class="amount">-9.50 USD</span></td><td align="right" class="amount rowaverage negative"><span class="amount">-242.48 USD</span></td><td align="right" class="amount colaverage negative border-left-double"><b><span class="amount">-209.07 USD</span></b></td></tr>
+<tr><th class="amount border-right-double">2026-11</th><td align="right" class="amount"><span class="amount">22.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-6.51 USD</span></td><td align="right" class="amount negative"><span class="amount">-1500.00 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-1484.51 USD</span></b></td></tr>
+<tr><th class="amount border-right-double">2026-12</th><td align="right" class="amount"><span class="amount">18.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-5.92 USD</span></td><td align="right" class="amount negative"><span class="amount">-543.30 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-531.22 USD</span></b></td></tr>
+<tr><th class="amount rowtotal border-right-double">total</th><td align="right" class="amount rowtotal"><span class="amount">494.00 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-113.07 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-4710.62 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-4329.69 USD</span></b></td></tr>
+<tr><th class="amount rowaverage border-right-double">average</th><td align="right" class="amount rowaverage"><span class="amount">41.17 USD</span></td><td align="right" class="amount rowaverage negative"><span class="amount">-9.42 USD</span></td><td align="right" class="amount rowaverage negative"><span class="amount">-392.55 USD</span></td><td align="right" class="amount colaverage negative border-left-double"><b><span class="amount">-360.81 USD</span></b></td></tr>
 </table>
 
 ### Revenues & Expenses by Year
@@ -71,8 +75,8 @@ To regenerate the reports:
 <tr><th class="amount border-right-double">2023</th><td align="right" class="amount"><span class="amount">1868.00 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount negative"><span class="amount">-962.00 USD</span></td><td align="right" class="amount negative"><span class="amount">-303.93 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">602.07 USD</span></b></td></tr>
 <tr><th class="amount border-right-double">2024</th><td align="right" class="amount"><span class="amount">1277.00 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount negative"><span class="amount">-1198.14 USD</span></td><td align="right" class="amount negative"><span class="amount">-171.89 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-93.03 USD</span></b></td></tr>
 <tr><th class="amount border-right-double">2025</th><td align="right" class="amount"><span class="amount">1779.00 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount negative"><span class="amount">-1681.91 USD</span></td><td align="right" class="amount negative"><span class="amount">-298.08 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-200.99 USD</span></b></td></tr>
-<tr><th class="amount border-right-double">2026</th><td align="right" class="amount"><span class="amount">472.00 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount negative"><span class="amount">-2667.32 USD</span></td><td align="right" class="amount negative"><span class="amount">-104.47 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-2299.79 USD</span></b></td></tr>
-<tr><th class="amount rowtotal border-right-double">total</th><td align="right" class="amount rowtotal"><span class="amount">15565.38 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-578.12 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-7669.38 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-2445.96 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">4871.92 USD</span></b></td></tr>
+<tr><th class="amount border-right-double">2026</th><td align="right" class="amount"><span class="amount">494.00 USD</span></td><td align="right" class="amount"><span class="amount">0</span></td><td align="right" class="amount negative"><span class="amount">-4710.62 USD</span></td><td align="right" class="amount negative"><span class="amount">-113.07 USD</span></td><td align="right" class="amount coltotal negative border-left-double"><b><span class="amount">-4329.69 USD</span></b></td></tr>
+<tr><th class="amount rowtotal border-right-double">total</th><td align="right" class="amount rowtotal"><span class="amount">15587.38 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-578.12 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-9712.68 USD</span></td><td align="right" class="amount rowtotal negative"><span class="amount">-2454.56 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">2842.02 USD</span></b></td></tr>
 </table>
 
 ### Assets & Liabilities By Year
@@ -91,5 +95,5 @@ To regenerate the reports:
 <tr><th class="amount border-right-double">2023</th><td align="right" class="amount"><span class="amount">7465.73 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">7465.73 USD</span></b></td></tr>
 <tr><th class="amount border-right-double">2024</th><td align="right" class="amount"><span class="amount">7372.70 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">7372.70 USD</span></b></td></tr>
 <tr><th class="amount border-right-double">2025</th><td align="right" class="amount"><span class="amount">7171.71 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">7171.71 USD</span></b></td></tr>
-<tr><th class="amount border-right-double">2026</th><td align="right" class="amount"><span class="amount">4871.92 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">4871.92 USD</span></b></td></tr>
+<tr><th class="amount border-right-double">2026</th><td align="right" class="amount"><span class="amount">2842.02 USD</span></td><td align="right" class="amount coltotal border-left-double"><b><span class="amount">2842.02 USD</span></b></td></tr>
 </table>
