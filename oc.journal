@@ -10612,11 +10612,11 @@
     assets:opencollective:hledger                 -0.20 USD = 7203.80 USD
     expenses:fees:Open Source Collective           0.20 USD
 
-2026-04-30 Expense from Simon Michael - 2026 Q1 claude API AI usage for hledger 2 development
+2026-04-30 Expense from Simon Michael - 2026 Q1 claude API usage for hledger 2 development
     ; id:4bfd3bc2, group:ec9f235a, dc:DEBIT, payment-service:WISE, payment-type:BANK_TRANSFER
     assets:opencollective:hledger              -1100.97 USD
     expenses:fees:BANK_ACCOUNT                     1.13 USD
-    expenses:bounties:Simon Michael             1099.84 USD
+    expenses:ai:Simon Michael                   1099.84 USD
 
 2026-05-01 Monthly contribution from Brandon Barker (Bronze)
     ; id:08242816, group:fe0441e2, dc:CREDIT, payment-service:STRIPE, payment-type:CREDITCARD
