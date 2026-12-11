@@ -52,23 +52,32 @@ if %date >= 2021-06-01 && %kind CONTRIBUTION
  amount2  -%paymentProcessorFee %currency_
  account4 assets:opencollective:%accountName
  amount4  %netAmount %currency_
-# some records have wrong balance values which can't be used
-# balance4 %balance_ %currency_  # wrong
+ # some records have wrong balance values which can't be used
+ #balance4 %balance_ %currency_  # wrong
 
-# Expenses and contra-contributions. Before 2026-07 these were mostly bounties.
+# Expenses and contra-contributions.
 
 if %kind EXPENSE
  amount4  %netAmount %currency_
  account5 expenses:fees:%payoutMethodType
  amount5  -%paymentProcessorFee %currency_
- account7 expenses:bounties:%oppositeAccountName
  amount7  -%amount_ %currency_
-# balance4 %balance_ %currency_  # wrong
+ #balance4 %balance_ %currency_  # wrong
 
-if %date >= 2021-06-01 && %date < 2026-07-01 && %kind CONTRIBUTION && %type DEBIT
+# before 2026-07 these were mostly bounties
+
+if %kind EXPENSE && %date < 2026-07-01
+ account7 expenses:bounties:%oppositeAccountName
+
+if %kind CONTRIBUTION && %type DEBIT && %date < 2026-07-01
  account1 expenses:bounties:%oppositeAccountName
 
-# some exceptions
+# after 2026-07 they are mostly payments for review work
+
+if %kind EXPENSE && %description review
+ account7 expenses:reviewing:%oppositeAccountName
+
+# special cases
 
 if Contribution to Support Ukraine
  account1 expenses:misc:contributions
@@ -79,12 +88,25 @@ if Contribution to Sandstorm
 if Expense from Simon Michael - Financial Accounting textbook
  account7 expenses:misc
 
-# contra-revenues
+if %date 2026-07-07 && 1825 bounties
+ account7 expenses:bounties:Caleb Maclennan
+ account8 expenses:bounties:Johan Jansson
+ account9 expenses:bounties:lymeow233-wq
+ account10 expenses:bounties:Simon Michael
+ amount7 $112.50
+ amount8 $112.50
+ amount9 $112.50
+ amount10 $112.50
+ 
+if %date 2026-07-14 && paypal fee.*1825
+ account7 expenses:fees:PAYPAL
+
+# Contra-revenues.
 
 if %date >= 2021-06-01 && %kind CONTRIBUTION && %isRefund REFUND
  account1 revenues:sponsors:%oppositeAccountName
 
-# fees and assertions
+# Separate fee transactions.
 
 if %kind HOST_FEE|PAYMENT_PROCESSOR_COVER
  balance4 %balance_ %currency_
