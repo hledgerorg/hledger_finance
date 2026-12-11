@@ -33,18 +33,15 @@ alias chk := _chk
 alias fmt := _fmt
 
 ################################################################################
-# maintenance
+# billable reviewing work
 
 # Report monthly hours and billable amounts for review work.
-@review: _review-hours _review-amts
+@reviewing:
+    (cd; hledger exphl)
+    hledger --conf hledger.conf reviewing
 
-# Report monthly hours of review work.
-@_review-hours *ARGS:
-    hledger --conf hledger.conf review-hours {{ ARGS }}
-
-# Report billable amounts for review work.
-_review-amts *ARGS:
-    hledger --conf hledger.conf review-billable {{ ARGS }}
+################################################################################
+# accounting
 
 # Open the opencollective page, for invoicing.
 @oc:
@@ -58,9 +55,10 @@ _review-amts *ARGS:
 @oc-budget:
     $open 'https://opencollective.com/hledger#category-BUDGET'
 
-# Show hledger finance reports
+# Show local and published hledger finance reports
 @reports:
     hledger reports
+    $open 'https://github.com/simonmichael/hledger_finance#reports'
 
 # Open the opencollective transactions page for downloading csv
 @csv:
@@ -74,19 +72,6 @@ _review-amts *ARGS:
 
 # Regenerate and check journals, update readme reports
 @update: _journal _accounts _check _readme
-
-# Commit all that's committable
-@commit:
-    -git commit -m "oc csv"   -- data/oc.csv
-    -git commit -m "journals" -- *.journal
-    -git commit -m "reports"  -- README.md
-
-# Publish latest commits
-@push:
-    git push
-
-################################################################################
-# steps
 
 # Regenerate OC journal from OC csv
 @_journal:
@@ -115,6 +100,16 @@ _review-amts *ARGS:
 # Preview the rendered readme
 @_readme-preview:
     pandoc README.md -o .README.html && $open .README.html
+
+# Commit all that's committable
+@commit:
+    -git commit -m "oc csv"   -- data/oc.csv
+    -git commit -m "journals" -- *.journal
+    -git commit -m "reports"  -- README.md
+
+# Publish latest commits
+@push:
+    git push
 
 ################################################################################
 # liberapay
