@@ -77,6 +77,11 @@ if %kind CONTRIBUTION && %type DEBIT && %date < 2026-07-01
 if %kind EXPENSE && %description review
  account7 expenses:reviewing:%oppositeAccountName
 
+# or reimbursement for ai fees
+
+if %kind EXPENSE && %description AI (fees|usage)
+ account7 expenses:ai:%oppositeAccountName
+
 # special cases
 
 if Contribution to Support Ukraine
@@ -87,6 +92,9 @@ if Contribution to Sandstorm
 
 if Expense from Simon Michael - Financial Accounting textbook
  account7 expenses:misc
+
+if %date 2026-04-30 && claude API usage
+ account7 expenses:ai:Simon Michael
 
 if %date 2026-07-07 && 1825 bounties
  account7 expenses:bounties:Caleb Maclennan
